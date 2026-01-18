@@ -1,0 +1,70 @@
+# branches/branch1_risk_assessment/config/regions_config.yaml
+
+# Administrative boundaries
+india:
+  hierarchy:
+    - level: "state"
+      source: "census_2011"
+      
+    - level: "district"
+      source: "census_2011"
+      
+    - level: "tehsil"
+      source: "census_2011"
+      
+    - level: "village"
+      source: "census_2011"
+  
+  # High-risk regions
+  high_risk_zones:
+    flood_prone:
+      - "Bihar"
+      - "Assam"
+      - "Kerala"
+      - "West Bengal"
+      
+    seismic_zones:
+      zone_v:
+        - "North-East India"
+        - "Kashmir"
+        - "Himalayan Belt"
+      zone_iv:
+        - "Delhi"
+        - "Gujarat"
+        - "Uttarakhand"
+        
+    cyclone_prone:
+      - "Odisha"
+      - "Andhra Pradesh"
+      - "Tamil Nadu"
+      - "West Bengal Coastal"
+      
+# Geographic features
+features:
+  rivers:
+    source: "osm_waterways"
+    major_rivers:
+      - "Ganges"
+      - "Brahmaputra"
+      - "Godavari"
+      - "Krishna"
+      
+  coastline:
+    source: "osm_coastline"
+    length_km: 7516
+    
+  elevation_zones:
+    coastal: "0-50m"
+    plains: "50-300m"
+    hills: "300-900m"
+    mountains: "900m+"
+    
+# Population data sources
+population:
+  primary: "worldpop_100m"
+  secondary: "census_2011"
+  tertiary: "grid3"
+  
+  urban_centers:
+    metro: ["Delhi", "Mumbai", "Kolkata", "Chennai", "Bangalore", "Hyderabad"]
+    million_plus: 50  # number of cities

@@ -1,0 +1,54 @@
+disaster-preparedness-system/
+├── shared/                      # ✅ DONE - Immutable contracts
+│   ├── constants.py            # Enums (HazardType, RiskLevel, UserRole)
+│   ├── schemas/
+│   │   ├── geo.py             # GeoContext
+│   │   ├── user.py            # UserContext  
+│   │   ├── contracts.py       # BranchInput/BranchOutput
+│   │   └── branch_io.py       # NEW: Branch-specific I/O contracts
+│   └── errors.py              # Shared exceptions
+│
+├── controller/                 # ✅ DONE with tweaks
+│   ├── src/
+│   │   ├── core/
+│   │   │   ├── controller.py          # Main orchestrator
+│   │   │   ├── input/                # Location/User resolvers
+│   │   │   ├── output/               # Response builder
+│   │   │   └── ai_ux_filter.py       # NEW: AI for user-specific messaging
+│   │   └── __init__.py
+│   └── controller.py          # Public API
+│
+├── branches/                  # ⏳ TO BUILD
+│   ├── branch1_risk_assessment/  # Your existing modules + interface
+│   │   ├── src/
+│   │   │   ├── core/
+│   │   │   │   ├── processor.py      # Thin interface wrapper
+│   │   │   │   └── orchestrator.py   # Coordinates your modules
+│   │   │   ├── data_ingestion/       # Your existing
+│   │   │   ├── spatiotemporal_models/# Your existing
+│   │   │   ├── risk_scoring/         # Your existing
+│   │   │   └── config/               # Your existing
+│   │   ├── output_schema/            # Your existing
+│   │   ├── tests/
+│   │   ├── requirements.txt
+│   │   └── README.md
+│   │
+│   ├── branch2_infrastructure/      # NEW
+│   │   ├── src/
+│   │   │   ├── core/
+│   │   │   │   ├── processor.py      # Interface
+│   │   │   │   └── data_fetcher.py   # Gets infrastructure data
+│   │   │   ├── asset_inventory/      # Road, shelter, vehicle databases
+│   │   │   ├── capacity_calculator/  # Calculates gaps
+│   │   │   └── config/               # Infrastructure configs
+│   │   └── tests/
+│   │
+│   └── __init__.py           # Branch registry helper
+│
+├── data_sources/             # Optional: Local/cached data
+│   ├── geo/
+│   ├── infrastructure/
+│   └── historical/
+│
+├── main.py                   # CLI interface
+└── tests/                   # Integration tests

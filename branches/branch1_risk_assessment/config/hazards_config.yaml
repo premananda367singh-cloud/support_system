@@ -1,0 +1,132 @@
+# branches/branch1_risk_assessment/config/hazards_config.yaml
+
+version: "1.0"
+last_updated: "2024-01-15"
+
+# Hazard-specific configurations
+hazards:
+  flood:
+    enabled: true
+    priority: 1
+    
+    data_requirements:
+      mandatory:
+        - rainfall_forecast
+        - elevation_data
+        - river_network
+      recommended:
+        - soil_moisture
+        - land_cover
+        - drainage_capacity
+      
+    models:
+      - name: "rainfall_runoff"
+        type: "simplified_gr4j"
+        parameters:
+          time_step: "hourly"
+          catchment_threshold_km2: 50
+          
+      - name: "inundation"
+        type: "height_above_nearest_drainage"
+        resolution: "90m"
+    
+    thresholds:
+      warning:
+        rainfall_24h_mm: 100
+        rainfall_intensity_mmh: 20
+        river_level_percentile: 85
+        
+      severe:
+        rainfall_24h_mm: 200
+        rainfall_intensity_mmh: 40
+        river_level_percentile: 95
+        
+      evacuation:
+        rainfall_24h_mm: 300
+        expected_depth_m: 1.5
+
+  earthquake:
+    enabled: true
+    priority: 2
+    
+    data_requirements:
+      mandatory:
+        - seismic_zone
+        - soil_type
+        - population_density
+      
+    models:
+      - name: "ground_motion"
+        type: "simplified_attenuation"
+        reference_magnitude: 6.0
+        
+    thresholds:
+      warning:
+        pga_g: 0.1
+        mmi: V
+        
+      severe:
+        pga_g: 0.3
+        mmi: VII
+        
+      evacuation:
+        pga_g: 0.5
+        mmi: VIII
+
+  cyclone:
+    enabled: true
+    priority: 3
+    
+    data_requirements:
+      mandatory:
+        - track_forecast
+        - wind_speed
+        - coastal_elevation
+      
+    thresholds:
+      warning:
+        wind_speed_kmh: 60
+        rainfall_24h_mm: 100
+        
+      severe:
+        wind_speed_kmh: 120
+        rainfall_24h_mm: 200
+        
+      evacuation:
+        wind_speed_kmh: 180
+        storm_surge_m: 2.0
+
+# Regional adjustments
+regions:
+  coastal:
+    hazards: ["cyclone", "flood", "earthquake"]
+    adjustments:
+      cyclone:
+        risk_multiplier: 1.3
+      flood:
+        risk_multiplier: 1.1
+        
+  hilly:
+    hazards: ["landslide", "flash_flood", "earthquake"]
+    adjustments:
+      landslide:
+        risk_multiplier: 1.5
+        
+  urban:
+    hazards: ["flood", "earthquake", "fire"]
+    adjustments:
+      exposure_multiplier: 1.8
+      
+# Model confidence settings
+confidence:
+  data_quality_weights:
+    satellite: 0.3
+    gauge: 0.4
+    forecast: 0.2
+    model: 0.1
+    
+  temporal_decay:
+    hourly: 0.95
+    daily: 0.7
+    weekly: 0.3
+    monthly: 0.1
